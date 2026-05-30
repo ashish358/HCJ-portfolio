@@ -1,0 +1,104 @@
+import React, { useState } from 'react';
+
+const ContactForm = () => {
+  // State to store form values
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: ''
+  });
+
+  // Handle input change
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({
+      ...formData,
+      [name]: value,
+    });
+  };
+
+  // Handle form submission
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // You can handle the form submission logic here
+    console.log('Form submitted:', formData);
+
+    // Example: Send form data using fetch
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        access_key: '2d1f80aa-b5f4-4005-972d-06e4c41f39e9',
+        ...formData,
+      }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        console.log('Success:', data);
+      })
+      .catch((error) => {
+        console.error('Error:', error);
+      });
+  };
+
+  return (
+    <div className="contact-main">
+      <div className="contact-text">
+        <h2 className="contact-main-header">Contact</h2>
+        <p>Feel free to contact me by submitting the form below and I will get back to you as soon as possible.</p>
+      </div>
+      <div className="contact-input-form">
+        <form className="contact-form" onSubmit={handleSubmit}>
+          <input type="hidden" name="access_key" value="2d1f80aa-b5f4-4005-972d-06e4c41f39e9" />
+
+          <div className="contact-input-name">
+            <label className="class-label" htmlFor="name">Name</label>
+            <input
+              className="contact-input"
+              required
+              placeholder="Enter Your Name"
+              name="name"
+              type="text"
+              value={formData.name}
+              onChange={handleChange}
+            />
+          </div>
+
+          <div className="contact-input-email">
+            <label className="class-label" htmlFor="email">Email</label>
+            <input
+              className="contact-input"
+              required
+              placeholder="Enter Your Email"
+              name="email"
+              type="email"
+              value={formData.email}
+              onChange={handleChange}
+            />
+          </div>
+
+          <div className="contact-input-msg">
+            <label className="class-label" htmlFor="message">Message</label>
+            <input
+              className="contact-input-msg-text"
+              required
+              placeholder="Enter Your Message"
+              name="message"
+              type="text"
+              value={formData.message}
+              onChange={handleChange}
+            />
+          </div>
+
+          <div className="contact-submit-button-container">
+            <button className="contact-submit-button" type="submit">Submit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+export default ContactForm;

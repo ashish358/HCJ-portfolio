@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navbar</title>
+    <style>
+        /* Basic Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .main-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #333;
+            color: #fff;
+            position: relative;
+            z-index: 2;
+        }
+        .logo-name {
+            display: flex;
+            align-items: center;
+        }
+        .navbar-logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        .header-name {
+            font-size: 1.2em;
+        }
+        .second-part-nav {
+            display: flex;
+        }
+        .navbar-page-name-menu {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+        .navbar-page-name-menu a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1em;
+        }
+
+        /* Hamburger Menu Styles */
+        .navbar-hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .nav-bar {
+            width: 25px;
+            height: 3px;
+            background-color: #fff;
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 600px) {
+            .second-part-nav {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 50px;
+                left: 0;
+                background-color: #333;
+                width: 100%;
+                padding: 10px;
+            }
+            .navbar-hamburger {
+                display: flex;
+            }
+            .second-part-nav.active {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <!-- navbar -->
+    <nav class="main-navbar">
+        <div class="logo-name">
+            <div class="navbar-logo">
+                <img src="img/letter-a.png" alt="Logo">
+            </div>
+            <div class="header-name">Ashish Dhadekar</div>
+        </div>
+        <div class="navbar-hamburger" id="navbar-hamburger">
+            <span class="nav-bar"></span>
+            <span class="nav-bar"></span>
+            <span class="nav-bar"></span>
+        </div>
+        <div class="second-part-nav" id="second-part-nav">
+            <ul class="navbar-page-name-menu">
+                <li><a class="navbar-page-name" href="#home">Home</a></li>
+                <li><a class="navbar-page-name" href="#about">About</a></li>
+                <li><a class="navbar-page-name" href="#project">Project</a></li>
+                <li><a class="navbar-page-name" href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    <!-- /navbar -->
+    <div class="home">
+        <div class="home-social-ref">
+            <div class="home-social-ref-linkdin">
+                <a class="insta-img" href="" target="_blank">
+                    <img src="img/linkedin.png" alt="Instagram">
+                </a>
+            </div>
+            <div class="home-social-ref-twitter">
+                <a class="insta-img" href="" target="_blank">
+                    <img src="img/instagram.png" alt="Instagram">
+                </a>
+            </div>
+            <div class="home-social-ref-instgram">
+                <a class="insta-img" href="" target="_blank">
+                    <img src="img/twitter.png" alt="Instagram">
+                </a>
+            </div>
+            <div class="home-social-ref-github">
+                <a class="insta-img" href="" target="_blank">
+                    <img src="img/github.png" alt="Instagram">
+                </a>
+            </div>
+        </div>
+        <div class="secod-part-home">
+            <div class="home-main-line">
+                <h1 class="home-main-text"> Hey, I'm Ashish Dhadekar</h1>
+            </div>
+            <div class="home-text">
+                <p>A Result-Oriented Web Developer building and managing Websites and Web Applications that lead to the success of the overall product.</p>
+            </div>
+            <div class="home-button-project">
+                <a class="home-button-project-text" href="http://">Projects</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Link to external JavaScript file -->
+<script src="js/script.js"></script>
+
+</body>
+</html>
